@@ -42,6 +42,19 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all {
+                // Robolectric downloads a copy of Android for the tests. Use a mirror of Maven Central
+                // for that download, and print full failure details so any problem is easy to read.
+                it.systemProperty("robolectric.dependency.repo.id", "central-mirror")
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://maven-central.storage-download.googleapis.com/maven2"
+                )
+                it.testLogging {
+                    events("failed")
+                    exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                }
+            }
         }
     }
 }
